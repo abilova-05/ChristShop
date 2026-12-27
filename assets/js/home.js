@@ -47,7 +47,10 @@ function renderFeaturedProducts() {
                                    ? "text-primary"
                                    : ""}">
 
-                        <i class="fa-solid fa-heart"></i>
+                        <i class="${getWishlist().includes(product.id)
+    ? 'fa-solid fa-heart text-primary'
+    : 'fa-regular fa-heart'}">
+</i>
 
                     </button>
 

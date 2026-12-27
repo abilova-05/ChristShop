@@ -96,3 +96,14 @@ header a:hover {
         min-height: 200px;
     }
 }
+.fa-heart {
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+button:hover .fa-heart {
+    transform: scale(1.15);
+}
+
+.fa-solid.fa-heart.text-primary {
+    color: #d71920;
+}

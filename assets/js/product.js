@@ -41,17 +41,27 @@ function addProduct(id) {
         "Product successfully added to your cart!";
 }
 
+function updateWishlistIcon(id) {
+    const icon = wishlistButton.querySelector("i");
+
+    if (getWishlist().includes(id)) {
+        icon.className = "fa-solid fa-heart text-primary";
+        wishlistButton.setAttribute("aria-pressed", "true");
+    } else {
+        icon.className = "fa-regular fa-heart";
+        wishlistButton.setAttribute("aria-pressed", "false");
+    }
+}
+
 function favoriteProduct(id) {
     toggleWishlist(id);
 
-    if (getWishlist().includes(id)) {
-        wishlistButton.classList.add("text-primary");
+    updateWishlistIcon(id);
 
+    if (getWishlist().includes(id)) {
         productMessage.textContent =
             "Product added to your wishlist!";
     } else {
-        wishlistButton.classList.remove("text-primary");
-
         productMessage.textContent =
             "Product removed from your wishlist!";
     }
@@ -60,7 +70,5 @@ function favoriteProduct(id) {
 if (wishlistButton) {
     const id = Number(wishlistButton.dataset.id);
 
-    if (getWishlist().includes(id)) {
-        wishlistButton.classList.add("text-primary");
-    }
+    updateWishlistIcon(id);
 }
