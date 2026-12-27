@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-    --color-primary: #e53935;
+    --color-primary: #d71920;
     --color-secondary: #222222;
     --color-cream: #f8f8f8;
 }
@@ -12,8 +12,9 @@ html {
 
 body {
     margin: 0;
-    color: #222222;
-    font-family: Arial, sans-serif;
+    color: #333333;
+    font-family: Georgia, "Times New Roman", serif;
+    background-color: #ffffff;
 }
 
 button {
@@ -24,7 +25,53 @@ img {
     max-width: 100%;
 }
 
+a {
+    transition: color 0.3s ease;
+}
+
+header a:hover {
+    color: #d71920;
+}
+
 ::selection {
-    background: #e53935;
+    background-color: #d71920;
     color: white;
+}
+
+/* Hero */
+
+.hero-section {
+    min-height: 600px;
+    background-image: url("../images/hero-2.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Footer */
+
+.footer-section {
+    background-color: #222222;
+    background-image: url("../images/footer-bg.png");
+    background-size: cover;
+    background-position: center;
+}
+
+.footer-section a:hover {
+    color: #d71920;
+}
+
+/* Responsive */
+
+@media (max-width: 767px) {
+    .hero-section {
+        min-height: 500px;
+        padding: 50px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-section {
+        min-height: 450px;
+    }
 }
