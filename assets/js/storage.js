@@ -13,6 +13,7 @@ function saveCart(cart) {
 
 function saveWishlist(wishlist) {
     localStorage.setItem("wishlist", JSON.stringify(wishlist));
+    updateWishlistCount();
 }
 
 function addToCart(productId, quantity = 1) {
@@ -32,6 +33,8 @@ function addToCart(productId, quantity = 1) {
     }
 
     saveCart(cart);
+
+    showToast("Product added to your cart!");
 }
 
 function removeFromCart(productId) {
@@ -40,6 +43,8 @@ function removeFromCart(productId) {
     );
 
     saveCart(cart);
+
+    showToast("Product removed from your cart.");
 }
 
 function addToWishlist(productId) {
@@ -47,7 +52,10 @@ function addToWishlist(productId) {
 
     if (!wishlist.includes(productId)) {
         wishlist.push(productId);
+
         saveWishlist(wishlist);
+
+        showToast("Product added to your wishlist!");
     }
 }
 
@@ -57,6 +65,8 @@ function removeFromWishlist(productId) {
     );
 
     saveWishlist(wishlist);
+
+    showToast("Product removed from your wishlist.");
 }
 
 function toggleWishlist(productId) {
@@ -79,4 +89,16 @@ function updateCartCount() {
     }
 }
 
-document.addEventListener("DOMContentLoaded", updateCartCount);
+function updateWishlistCount() {
+    const wishlistCount =
+        document.getElementById("wishlist-count");
+
+    if (wishlistCount) {
+        wishlistCount.textContent = getWishlist().length;
+    }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    updateCartCount();
+    updateWishlistCount();
+});
