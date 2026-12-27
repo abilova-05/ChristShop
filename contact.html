@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact - Christ</title>
+
+    <link rel="icon" href="assets/images/favicon.ico">
+    <link rel="stylesheet" href="assets/css/output.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <header id="header"></header>
+
+    <main>
+
+        <!-- Page Banner -->
+        <section class="page-banner">
+
+            <h1 class="text-3xl md:text-5xl font-bold">
+                Contact Us
+            </h1>
+
+            <div class="flex justify-center gap-3 mt-4">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <span>Contact</span>
+            </div>
+
+        </section>
+
+        <!-- Contact Section -->
+        <section class="max-w-6xl mx-auto px-5 py-12 md:py-20">
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-16">
+
+                <!-- Contact Information -->
+                <div>
+
+                    <h2 class="text-3xl font-bold mb-6">
+                        Contact Info
+                    </h2>
+
+                    <p class="text-gray-500 leading-relaxed mb-8">
+                        Have a question about our Christmas products?
+                        We would love to hear from you.
+                    </p>
+
+                    <!-- Address -->
+                    <div class="flex items-start gap-4 mb-8">
+
+                        <div class="contact-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+
+                        <div>
+                            <h3 class="font-bold text-lg mb-2">
+                                Address
+                            </h3>
+
+                            <p class="text-gray-500">
+                                Baku, Azerbaijan
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="flex items-start gap-4 mb-8">
+
+                        <div class="contact-icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+
+                        <div>
+                            <h3 class="font-bold text-lg mb-2">
+                                Phone
+                            </h3>
+
+                            <p class="text-gray-500">
+                                +994 XX XXX XX XX
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <!-- Email -->
+                    <div class="flex items-start gap-4 mb-8">
+
+                        <div class="contact-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+
+                        <div class="min-w-0">
+                            <h3 class="font-bold text-lg mb-2">
+                                Email
+                            </h3>
+
+                            <p class="text-gray-500 break-all">
+                                contact@christ.example
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <!-- Working Hours -->
+                    <div class="flex items-start gap-4">
+
+                        <div class="contact-icon">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+
+                        <div>
+                            <h3 class="font-bold text-lg mb-2">
+                                Working Hours
+                            </h3>
+
+                            <p class="text-gray-500">
+                                Monday - Saturday
+                            </p>
+
+                            <p class="text-gray-500">
+                                09:00 AM - 08:00 PM
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Contact Form -->
+                <div class="lg:col-span-2">
+
+                    <h2 class="text-3xl font-bold mb-6">
+                        Get In Touch
+                    </h2>
+
+                    <form id="contact-form" class="space-y-5">
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+                            <div>
+                                <label for="name" class="sr-only">
+                                    Your Name
+                                </label>
+
+                                <input type="text"
+                                       id="name"
+                                       placeholder="Your Name"
+                                       maxlength="100"
+                                       class="contact-input"
+                                       required>
+                            </div>
+
+                            <div>
+                                <label for="email" class="sr-only">
+                                    Your Email
+                                </label>
+
+                                <input type="email"
+                                       id="email"
+                                       placeholder="Your Email"
+                                       class="contact-input"
+                                       required>
+                            </div>
+
+                        </div>
+
+                        <label for="subject" class="sr-only">
+                            Subject
+                        </label>
+
+                        <input type="text"
+                               id="subject"
+                               placeholder="Subject"
+                               maxlength="150"
+                               class="contact-input"
+                               required>
+
+                        <label for="message" class="sr-only">
+                            Your Message
+                        </label>
+
+                        <textarea id="message"
+                                  placeholder="Your Message"
+                                  rows="7"
+                                  maxlength="2000"
+                                  class="contact-input resize-y"
+                                  required></textarea>
+
+                        <button type="submit"
+                                class="bg-primary text-white
+                                       px-8 py-4 font-bold
+                                       hover:bg-secondary transition">
+
+                            SEND MESSAGE
+
+                        </button>
+
+                        <p id="form-message"
+                           role="status"
+                           class="text-green-700">
+                        </p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer id="footer"></footer>
+
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/contact.js"></script>
+
+</body>
+</html>

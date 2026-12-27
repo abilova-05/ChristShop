@@ -107,3 +107,41 @@ button:hover .fa-heart {
 .fa-solid.fa-heart.text-primary {
     color: #d71920;
 }
+/* Contact Page */
+
+.contact-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #dddddd;
+    color: #d71920;
+    font-size: 18px;
+    transition: all 0.3s ease;
+}
+
+.contact-icon:hover {
+    background-color: #d71920;
+    border-color: #d71920;
+    color: white;
+}
+
+.contact-input {
+    width: 100%;
+    padding: 15px 18px;
+    border: 1px solid #dddddd;
+    background-color: #ffffff;
+    outline: none;
+    font-size: 15px;
+    transition: border-color 0.3s ease;
+}
+
+.contact-input:focus {
+    border-color: #d71920;
+}
+
+.contact-input::placeholder {
+    color: #888888;
+}
