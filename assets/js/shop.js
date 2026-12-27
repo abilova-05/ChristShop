@@ -9,7 +9,7 @@ function renderShopProducts() {
 
             <div class="relative overflow-hidden bg-gray-100">
 
-                <a href="product-detail.html?id=${product.id}">
+                <a href="product-${product.id}.html">
                     <img
                         src="${product.image}"
                         alt="${product.name}"
@@ -50,7 +50,7 @@ function renderShopProducts() {
                     </button>
 
                     <a
-                        href="product-detail.html?id=${product.id}"
+                        href="product-${product.id}.html"
                         aria-label="View product"
                         class="w-11 h-11 bg-white shadow flex
                                items-center justify-center
@@ -66,7 +66,7 @@ function renderShopProducts() {
 
             <div class="py-5">
 
-                <a href="product-detail.html?id=${product.id}"
+                <a href="product-${product.id}.html"
                    class="text-lg font-bold hover:text-primary">
                     ${product.name}
                 </a>
