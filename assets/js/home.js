@@ -5,12 +5,10 @@ const heroSlider = document.querySelector(".hero-slider");
 if (heroSlider) {
     const slides = [...heroSlider.querySelectorAll(".hero-slide")];
     const dots = [...heroSlider.querySelectorAll(".slider-dot")];
-    const pauseButton = heroSlider.querySelector(".slider-pause");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     let currentSlide = 0;
     let sliderInterval;
-    let paused = false;
     let hovering = false;
     let touching = false;
     let startX = 0;
@@ -45,7 +43,7 @@ if (heroSlider) {
 
     function startSlider() {
         stopSlider();
-        if (slides.length > 1 && !paused && !hovering && !touching &&
+        if (slides.length > 1 && !hovering && !touching &&
             !reducedMotion.matches && !document.hidden &&
             !heroSlider.contains(document.activeElement)) {
             sliderInterval = setInterval(() => showSlide(currentSlide + 1), 7000);
@@ -57,23 +55,8 @@ if (heroSlider) {
         startSlider();
     }
 
-    function updatePauseButton() {
-        if (!pauseButton) return;
-        pauseButton.hidden = reducedMotion.matches || slides.length < 2;
-        pauseButton.textContent = paused ? "▶" : "❚❚";
-        const label = paused ? "Play slideshow" : "Pause slideshow";
-        pauseButton.setAttribute("aria-label", label);
-        pauseButton.title = label;
-    }
-
     dots.forEach(dot => {
         dot.addEventListener("click", () => selectSlide(Number(dot.dataset.slide)));
-    });
-
-    pauseButton?.addEventListener("click", () => {
-        paused = !paused;
-        updatePauseButton();
-        startSlider();
     });
 
     heroSlider.addEventListener("pointerenter", event => {
@@ -128,12 +111,10 @@ if (heroSlider) {
     heroSlider.addEventListener("focusout", () => setTimeout(startSlider, 0));
     document.addEventListener("visibilitychange", startSlider);
     reducedMotion.addEventListener("change", () => {
-        updatePauseButton();
         startSlider();
     });
 
     showSlide(0);
-    updatePauseButton();
     startSlider();
 }
 

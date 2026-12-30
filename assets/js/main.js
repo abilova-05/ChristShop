@@ -43,15 +43,22 @@ if (header) {
                 <!-- Account and Shopping -->
                 <div class="header-actions flex items-center gap-7 text-sm text-gray-500">
 
+                    <details class="account">
+                        <summary>MY ACCOUNT</summary>
+                        <div>
+                            <a href="wishlist.html">My wishlist</a>
+                            <a href="cart.html">Shopping cart</a>
+                        </div>
+                    </details>
                     <!-- Wishlist Button -->
                     <button onclick="openShoppingPanel('wishlist')"
                             class="relative hover:text-primary transition"
                             aria-label="Open wishlist">
 
-                        <i class="fa-regular fa-heart text-xl"></i>
+                        WISHLIST
 
                         <span id="wishlist-count"
-                              class="shopping-count">
+                              class="shopping-count sr-only">
                             0
                         </span>
 
