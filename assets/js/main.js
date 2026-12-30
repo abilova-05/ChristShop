@@ -108,6 +108,7 @@ if (header) {
                         </a>
                     </li>
 
+                    <li><a href="index.html#blog">Blog</a></li>
                     <li>
                         <a href="contact.html"
                            class="hover:text-primary transition">
@@ -175,63 +176,28 @@ const footer = document.getElementById("footer");
 
 if (footer) {
     footer.innerHTML = `
-        <div class="footer-section text-white py-16">
-
-            <div class="max-w-6xl mx-auto px-5 text-center">
-
-                <a href="index.html">
-                    <img src="assets/images/footer-logo.png"
-                         alt="Christ Logo"
-                         class="w-36 mx-auto mb-6">
-                </a>
-
-                <p class="max-w-xl mx-auto text-gray-300 leading-relaxed">
-                    Celebrate Christmas with beautiful gifts,
-                    decorations and unforgettable moments.
-                </p>
-
-                <div class="flex justify-center flex-wrap gap-6 mt-8">
-
-                    <a href="index.html"
-                       class="hover:text-primary">Home</a>
-
-                    <a href="shop.html"
-                       class="hover:text-primary">Shop</a>
-
-                    <a href="contact.html"
-                       class="hover:text-primary">Contact</a>
-
-                    <a href="wishlist.html"
-                       class="hover:text-primary">Wishlist</a>
-
-                    <a href="cart.html"
-                       class="hover:text-primary">Cart</a>
-
-                </div>
-
-                <div class="flex justify-center gap-6 mt-8">
-
-                    <i class="fa-brands fa-facebook-f"></i>
-                    <i class="fa-brands fa-instagram"></i>
-                    <i class="fa-brands fa-twitter"></i>
-                    <i class="fa-brands fa-pinterest-p"></i>
-
-                </div>
-
-                <p class="border-t border-gray-600 mt-10 pt-6
-                          text-sm text-gray-400">
-
-                    &copy; ${new Date().getFullYear()} Christ.
-                    All Rights Reserved.
-
-                </p>
-
+        <div class="footer-section">
+            <div class="wrap foot-grid">
+                <div><a href="index.html"><img src="assets/images/footer-logo.png" alt="Christ Home"></a>
+                    <p>Christmas gifts, ornaments and little treasures for the people you love.</p></div>
+                <div><h3>Information</h3>
+                    <a href="index.html">Home</a><a href="shop.html">Shop</a>
+                    <a href="index.html#blog">Christmas Blog</a><a href="contact.html">Contact</a></div>
+                <div><h3>Categories</h3>
+                    <a href="product-1.html">Candles</a><a href="product-2.html">Christmas Trees</a>
+                    <a href="product-3.html">Decorations</a><a href="product-4.html">Gifts</a></div>
+                <div><h3>Contact Us</h3><p>Baku, Azerbaijan</p>
+                    <a href="mailto:contact@christ.example">contact@christ.example</a>
+                    <p>Mon–Sat · 09:00–18:00</p><a href="contact.html#map">View map</a></div>
             </div>
-
-        </div>
-    `;
+            <p class="wrap copyright">© ${new Date().getFullYear()} Christ Shop</p>
+        </div><a class="to-top" href="#header" aria-label="Back to top">↑</a>`;
+    const topLink = footer.querySelector(".to-top");
+    topLink.onclick = e => { e.preventDefault(); window.scrollTo(0, 0); };
+    const syncTop = () => topLink.hidden = scrollY < 400;
+    window.addEventListener("scroll", syncTop);
+    syncTop();
 }
-
 
 // ==================== SHOPPING PANEL ====================
 
@@ -405,6 +371,7 @@ function renderShoppingPanel() {
                        class="font-bold hover:text-primary">
 
                         ${product.name}
+                    ${wrapLabel(item)}
 
                     </a>
 

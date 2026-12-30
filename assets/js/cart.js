@@ -64,6 +64,7 @@ function renderCart() {
                    class="font-bold text-lg hover:text-primary">
 
                     ${product.name}
+                    ${wrapLabel(item)}
 
                 </a>
 

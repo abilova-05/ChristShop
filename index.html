@@ -62,236 +62,66 @@
 
         </section>
 
-        <!-- PROMOTIONAL BANNERS -->
-
-        <section class="max-w-6xl mx-auto px-5 py-16">
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
-
-                <article class="promo-banner promo-one">
-
-                    <div class="promo-content">
-
-                        <p class="text-primary font-bold">
-                            Christmas Collection
-                        </p>
-
-                        <h2 class="text-3xl md:text-4xl font-bold mt-3">
-                            Beautiful Gifts
-                        </h2>
-
-                        <a href="shop.html"
-                            class="inline-block mt-5 font-bold
-                                   border-b border-primary
-                                   hover:text-primary">
-
-                            SHOP NOW
-
-                        </a>
-
-                    </div>
-
-                </article>
-
-                <article class="promo-banner promo-two">
-
-                    <div class="promo-content">
-
-                        <p class="text-primary font-bold">
-                            Holiday Specials
-                        </p>
-
-                        <h2 class="text-3xl md:text-4xl font-bold mt-3">
-                            Festive Decor
-                        </h2>
-
-                        <a href="shop.html"
-                            class="inline-block mt-5 font-bold
-                                   border-b border-primary
-                                   hover:text-primary">
-
-                            SHOP NOW
-
-                        </a>
-
-                    </div>
-
-                </article>
-
-            </div>
-
+        <section class="wrap offers grid grid-cols-1 md:grid-cols-2 gap-7" aria-label="Holiday offers">
+            <article>
+                <img src="assets/images/blog-1.jpg" data-photo="banner/1" alt="">
+                <div>Gifts for<h2>Christmas</h2><a href="shop.html">Shop now</a></div>
+            </article>
+            <article>
+                <img src="assets/images/2..webp" data-photo="banner/2" alt="">
+                <div>Save <b>25%</b><h2>Holiday picks</h2><a href="shop.html">Shop now</a></div>
+            </article>
         </section>
-
-
-        <!-- FEATURED PRODUCTS -->
-
-        <section class="max-w-6xl mx-auto px-5 pb-20">
-
-            <div class="section-heading">
-
-                <i class="fa-solid fa-snowflake"></i>
-
-                <h2>Featured Products</h2>
-
-                <p>
-                    Discover our Christmas gifts and decorations.
-                </p>
-
-            </div>
-
-            <div id="featured-products"
-                class="grid grid-cols-1 sm:grid-cols-2
-                       lg:grid-cols-3 gap-8">
-            </div>
-
-            <div class="text-center mt-10">
-
-                <a href="shop.html"
-                    class="inline-block border border-gray-300
-                           px-8 py-4 font-bold text-sm
-                           hover:bg-primary hover:text-white
-                           transition">
-
-                    VIEW ALL PRODUCTS
-
-                </a>
-
-            </div>
-
+        <section class="wrap block-space">
+            <h2 class="season">Featured Products</h2>
+            <div id="featured-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
         </section>
-
-
-        <!-- SPECIAL OFFER -->
-
-        <section class="special-offer">
-
-            <div class="max-w-6xl mx-auto px-5 py-24 text-center">
-
-                <p class="text-xl md:text-2xl mb-4">
-                    Make Your Christmas Special
-                </p>
-
-                <h2 class="text-4xl md:text-6xl font-bold mb-6">
-                    Christmas Collection
-                </h2>
-
-                <p class="max-w-xl mx-auto leading-relaxed">
-                    Discover beautiful decorations and thoughtful gifts
-                    for the most wonderful time of the year.
-                </p>
-
-                <a href="shop.html" class="hero-button">
-                    SHOP COLLECTION
-                </a>
-
+        <section class="reviews block-space text-center" aria-label="Customer reviews">
+            <h2 class="season">Customer Reviews</h2>
+            <img src="assets/images/testimonial.jpg" data-photo="testimonial/1" alt="">
+            <div class="quotes">
+                <figure><blockquote>The little candle made our Christmas table feel complete. I’ve saved the ribbon for next year.</blockquote><figcaption>Betty Moore</figcaption></figure>
+                <figure hidden><blockquote>Our tree fits neatly by the window. My daughter picked out the very first ornament.</blockquote><figcaption>Mia Lee</figcaption></figure>
+                <figure hidden><blockquote>I tucked the tiny Santa into my nephew’s stocking. He carried it around all morning.</blockquote><figcaption>Sam Taylor</figcaption></figure>
             </div>
-
+            <div class="review-controls">
+                <button class="slider-dot" aria-label="Review 1"></button>
+                <button class="slider-dot" aria-label="Review 2"></button>
+                <button class="slider-dot" aria-label="Review 3"></button>
+            </div>
         </section>
-
-
-        <!-- SHOPPING SERVICES -->
-
-        <section class="max-w-6xl mx-auto px-5 py-16">
-
-            <div class="grid grid-cols-1 sm:grid-cols-2
-                        lg:grid-cols-3 gap-8">
-
-                <article class="service-card">
-
-                    <i class="fa-solid fa-truck-fast"></i>
-
-                    <div>
-
-                        <h3>Free Shipping</h3>
-
-                        <p>On selected orders</p>
-
-                    </div>
-
+        <section class="wrap block-space text-center" id="newsletter">
+            <h2 class="season">Newsletter</h2>
+            <p>Get seasonal decorating ideas and a first look at new gifts.</p>
+            <form id="newsletter-form" class="flex flex-col sm:flex-row">
+                <input class="contact-input flex-1" id="newsletter-email" type="email" required placeholder="Your email address" aria-label="Your email address">
+                <button class="green">Subscribe</button>
+            </form>
+            <p id="newsletter-message" role="status"></p>
+        </section>
+        <section class="journal block-space" id="blog">
+            <h2 class="season">Christmas Blog</h2>
+            <div class="wrap grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <article>
+                    <img loading="lazy" src="assets/images/blog-1.jpg" data-photo="blog/1" alt="">
+                    <time datetime="2026-12-11">11 December 2026</time>
+                    <h3>A little light under the tree</h3><p>Give your gifts a warm glow with a single strand of lights.</p>
+                    <details><summary>Read more</summary><p>Start at the trunk and weave the lights toward the tips. Leave an open space at the front for a favourite gift.</p></details>
                 </article>
-
-                <article class="service-card">
-
-                    <i class="fa-solid fa-shield-halved"></i>
-
-                    <div>
-
-                        <h3>Secure Payment</h3>
-
-                        <p>Safe shopping experience</p>
-
-                    </div>
-
+                <article>
+                    <img loading="lazy" src="assets/images/blog-2.jpg" data-photo="blog/2" alt="">
+                    <time datetime="2026-12-12">12 December 2026</time>
+                    <h3>Wrapping for little hands</h3><p>A ribbon loop makes a present easier to open.</p>
+                    <details><summary>Read more</summary><p>Fold the paper around the box and tie one soft bow. Add a hand-drawn tag so even the youngest guests can find their presents.</p></details>
                 </article>
-
-                <article class="service-card">
-
-                    <i class="fa-solid fa-headset"></i>
-
-                    <div>
-
-                        <h3>Customer Support</h3>
-
-                        <p>We are here to help</p>
-
-                    </div>
-
+                <article>
+                    <img loading="lazy" src="assets/images/blog-3.jpg" data-photo="blog/3" alt="">
+                    <time datetime="2026-12-13">13 December 2026</time>
+                    <h3>A Christmas morning portrait</h3><p>Try a window seat for softly lit family photos.</p>
+                    <details><summary>Read more</summary><p>Turn off the overhead lights. Let the children open a gift beside the window and catch the moment they discover what is inside.</p></details>
                 </article>
-
             </div>
-
         </section>
-
-
-        <!-- NEWSLETTER -->
-
-        <section class="bg-cream py-16 px-5">
-
-            <div class="max-w-2xl mx-auto text-center">
-
-                <div class="section-heading">
-
-                    <i class="fa-regular fa-envelope"></i>
-
-                    <h2>Subscribe Newsletter</h2>
-
-                    <p>
-                        Get updates about our Christmas collections
-                        and special offers.
-                    </p>
-
-                </div>
-
-                <form id="newsletter-form"
-                    class="flex flex-col sm:flex-row gap-3">
-
-                    <input type="email"
-                        id="newsletter-email"
-                        placeholder="Enter your email address"
-                        aria-label="Email address"
-                        class="contact-input flex-1"
-                        required>
-
-                    <button type="submit"
-                        class="bg-primary text-white
-                               px-8 py-4 font-bold
-                               hover:bg-secondary transition">
-
-                        SUBSCRIBE
-
-                    </button>
-
-                </form>
-
-                <p id="newsletter-message"
-                    role="status"
-                    class="text-green-700 mt-4">
-                </p>
-
-            </div>
-
-        </section>
-
     </main>
 
     <footer id="footer"></footer>
@@ -299,6 +129,7 @@
     <script src="assets/js/products.js"></script>
     <script src="assets/js/storage.js"></script>
     <script src="assets/js/main.js"></script>
+    <script src="assets/js/cards.js"></script>
     <script src="assets/js/home.js"></script>
 
 </body>

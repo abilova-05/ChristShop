@@ -137,150 +137,10 @@ if (heroSlider) {
     startSlider();
 }
 
-// ==================== FEATURED PRODUCTS ====================
-
 function renderFeaturedProducts() {
-
-    const container = document.getElementById("featured-products");
-
-    if (!container) return;
-
-    const wishlist = getWishlist();
-
-    container.innerHTML = products.map(product => {
-
-        const isFavorite = wishlist.includes(product.id);
-
-        return `
-
-            <article class="product-card group text-center">
-
-                <div class="product-media relative overflow-hidden bg-gray-100">
-
-                    <!-- Product Image -->
-
-                    <a href="product-${product.id}.html">
-
-                        <img src="${product.image}"
-                             alt="${product.name}"
-                             loading="lazy"
-                             class="w-full aspect-square object-contain
-                                    transition-transform duration-500
-                                    group-hover:scale-105">
-
-                    </a>
-
-
-                    <!-- Product Actions -->
-
-                    <div class="absolute bottom-4 left-0 right-0
-                                flex justify-center gap-2
-                                lg:opacity-0 lg:group-hover:opacity-100
-                                lg:group-focus-within:opacity-100
-                                transition-opacity duration-300">
-
-
-                        <!-- Add to Cart -->
-
-                        <button onclick="handleAddToCart(${product.id})"
-                                aria-label="Add to cart"
-                                title="Add to cart"
-                                class="product-action">
-
-                            <i class="fa-solid fa-cart-shopping"></i>
-
-                        </button>
-
-
-                        <!-- Wishlist -->
-
-                        <button onclick="handleWishlist(${product.id})"
-                                aria-label="${isFavorite
-                                    ? "Remove from wishlist"
-                                    : "Add to wishlist"}"
-                                aria-pressed="${isFavorite}"
-                                title="${isFavorite
-                                    ? "Remove from wishlist"
-                                    : "Add to wishlist"}"
-                                class="product-action
-                                       ${isFavorite ? "favorite-active" : ""}">
-
-                            <i class="${isFavorite
-                                ? "fa-solid fa-heart"
-                                : "fa-regular fa-heart"}">
-                            </i>
-
-                        </button>
-
-
-                        <!-- Product Details -->
-
-                        <a href="product-${product.id}.html"
-                           aria-label="View product details"
-                           title="View details"
-                           class="product-action">
-
-                            <i class="fa-solid fa-eye"></i>
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-
-                <!-- Product Information -->
-
-                <div class="py-5">
-
-                    <a href="product-${product.id}.html"
-                       class="text-lg font-bold hover:text-primary">
-
-                        ${product.name}
-
-                    </a>
-
-                    <p class="text-primary font-bold mt-2">
-
-                        $${product.price.toFixed(2)}
-
-                    </p>
-
-                </div>
-
-            </article>
-
-        `;
-
-    }).join("");
-
+    renderCards(document.getElementById("featured-products"));
 }
-
-
-// ==================== ADD TO CART ====================
-
-function handleAddToCart(productId) {
-
-    addToCart(productId);
-
-}
-
-
-// ==================== TOGGLE WISHLIST ====================
-
-function handleWishlist(productId) {
-
-    toggleWishlist(productId);
-
-    renderFeaturedProducts();
-
-}
-
-
-// Initialize Products
-
 renderFeaturedProducts();
-
 
 // ==================== NEWSLETTER ====================
 
@@ -343,3 +203,45 @@ if (newsletterForm) {
     });
 
 }
+// Use local artwork first, then the corresponding demo photo.
+document.querySelectorAll("[data-photo]").forEach(img => {
+    function fallback() {
+        img.onerror = () => {
+            img.onerror = null;
+            img.src = "assets/images/page-banner.jpg";
+        };
+        img.src = "https://htmldemo.net/christ/christ/img/" + img.dataset.photo + ".jpg";
+    }
+    img.onerror = fallback;
+    if (img.complete && !img.naturalWidth) fallback();
+});
+
+const reviews = document.querySelector(".reviews");
+const quotes = reviews.querySelectorAll("figure");
+const controls = reviews.querySelectorAll("button");
+let currentReview = 0;
+let reviewTimer;
+function changeReview(index) {
+    currentReview = (index + quotes.length) % quotes.length;
+    quotes.forEach((quote, i) => {
+        quote.hidden = i !== currentReview;
+        controls[i].classList.toggle("active", !quote.hidden);
+        controls[i].setAttribute("aria-pressed", String(!quote.hidden));
+    });
+    clearInterval(reviewTimer);
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !document.hidden &&
+        !reviews.matches(":focus-within, :hover")) {
+        reviewTimer = setInterval(() => changeReview(currentReview + 1), 6000);
+    }
+}
+controls.forEach((btn, i) => btn.onclick = () => changeReview(i));
+reviews.onmouseenter = reviews.onfocusin = () => clearInterval(reviewTimer);
+reviews.onmouseleave = reviews.onfocusout = () => setTimeout(() => changeReview(currentReview), 0);
+document.addEventListener("visibilitychange", () => changeReview(currentReview));
+let origin;
+reviews.ontouchstart = e => origin = e.touches[0].clientX;
+reviews.ontouchend = e => {
+    const delta = origin - e.changedTouches[0].clientX;
+    if (Math.abs(delta) > 50) changeReview(currentReview + Math.sign(delta));
+};
+changeReview(0);

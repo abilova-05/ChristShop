@@ -19,7 +19,7 @@ contactForm.addEventListener("submit", function (event) {
     }
 
     formMessage.textContent =
-        "Thank you, " + name + "! Your form has been completed successfully.";
+        "Thank you, " + name + "! This demo form was validated. No message was sent.";
 
     formMessage.style.color = "green";
 

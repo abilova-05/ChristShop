@@ -16,7 +16,7 @@ function saveWishlist(wishlist) {
     updateWishlistCount();
 }
 
-function addToCart(productId, quantity = 1) {
+function addToCart(productId, quantity = 1, wrap) {
     const cart = getCart();
 
     const existingProduct = cart.find(
@@ -25,10 +25,11 @@ function addToCart(productId, quantity = 1) {
 
     if (existingProduct) {
         existingProduct.quantity += quantity;
+        if (wrap) existingProduct.wrap = wrap;
     } else {
         cart.push({
             id: productId,
-            quantity: quantity
+            quantity: quantity, wrap
         });
     }
 
@@ -102,3 +103,7 @@ document.addEventListener("DOMContentLoaded", function () {
     updateCartCount();
     updateWishlistCount();
 });
+function wrapLabel(item) {
+    return ["Mint", "Olive", "Red", "Charcoal"].includes(item.wrap)
+        ? `<small class="block">Gift wrap: ${item.wrap}</small>` : "";
+}
