@@ -5,9 +5,9 @@ function renderShopProducts() {
         `Showing all ${products.length} products`;
 
     container.innerHTML = products.map(product => `
-        <article class="group text-center">
+        <article class="product-card group text-center">
 
-            <div class="relative overflow-hidden bg-gray-100">
+            <div class="product-media relative overflow-hidden bg-gray-100">
 
                 <a href="product-${product.id}.html">
                     <img
@@ -28,8 +28,7 @@ function renderShopProducts() {
                         onclick="addToCart(${product.id})"
                         aria-label="Add to cart"
                         title="Add to cart"
-                        class="w-11 h-11 bg-white shadow
-                               hover:bg-primary hover:text-white">
+                        class="product-action">
 
                         <i class="fa-solid fa-cart-shopping"></i>
 
@@ -39,14 +38,11 @@ function renderShopProducts() {
                         onclick="handleShopWishlist(${product.id})"
                         aria-label="Toggle wishlist"
                         title="Wishlist"
-                        class="w-11 h-11 bg-white shadow
-                               hover:bg-primary hover:text-white
-                               ${getWishlist().includes(product.id)
-                                   ? "text-primary"
-                                   : ""}">
+                        aria-pressed="${getWishlist().includes(product.id)}"
+                        class="product-action ${getWishlist().includes(product.id) ? "favorite-active" : ""}">
 
                         <i class="${getWishlist().includes(product.id)
-    ? 'fa-solid fa-heart text-primary'
+    ? 'fa-solid fa-heart'
     : 'fa-regular fa-heart'}">
 </i>
 
@@ -55,9 +51,7 @@ function renderShopProducts() {
                     <a
                         href="product-${product.id}.html"
                         aria-label="View product"
-                        class="w-11 h-11 bg-white shadow flex
-                               items-center justify-center
-                               hover:bg-primary hover:text-white">
+                        class="product-action">
 
                         <i class="fa-solid fa-eye"></i>
 

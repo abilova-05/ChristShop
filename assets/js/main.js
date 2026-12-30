@@ -6,12 +6,10 @@ if (header) {
     header.innerHTML = `
         <div class="max-w-6xl mx-auto px-5">
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 items-center
-                        gap-6 py-8 border-b border-dashed border-gray-300">
+            <div class="site-header-top">
 
                 <!-- Social Media -->
-                <div class="flex justify-center lg:justify-start
-                            gap-6 text-gray-500">
+                <div class="header-social flex gap-5 text-gray-500">
 
                     <a href="#" aria-label="Facebook">
                         <i class="fa-brands fa-facebook-f"></i>
@@ -36,17 +34,14 @@ if (header) {
                 </div>
 
                 <!-- Logo -->
-                <a href="index.html" class="flex justify-center">
+                <a href="index.html" class="site-logo flex justify-center">
                     <img src="assets/images/logo.png"
                          alt="Christ Logo"
                          class="w-36">
                 </a>
 
                 <!-- Account and Shopping -->
-                <div class="flex items-center justify-center
-                            lg:justify-end gap-7 text-sm text-gray-500">
-
-                    <span>MY ACCOUNT</span>
+                <div class="header-actions flex items-center gap-7 text-sm text-gray-500">
 
                     <!-- Wishlist Button -->
                     <button onclick="openShoppingPanel('wishlist')"
@@ -81,7 +76,7 @@ if (header) {
             </div>
 
             <!-- Navigation -->
-            <nav class="relative flex items-center justify-between py-6">
+            <nav class="site-nav relative flex items-center justify-between py-6">
 
                 <button id="menu-toggle"
                         class="lg:hidden text-2xl text-gray-500"
@@ -168,6 +163,7 @@ if (header) {
             (href === "shop.html" && currentPage.startsWith("product-"))
         ) {
             link.classList.add("text-primary");
+            link.setAttribute("aria-current", "page");
         }
     });
 }

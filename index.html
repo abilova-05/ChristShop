@@ -21,119 +21,46 @@
 
         <!-- HERO SLIDER -->
 
-        <section class="hero-slider" aria-label="Christmas offers">
+        <section class="hero-slider" aria-label="Christmas offers" aria-roledescription="carousel">
 
-            <!-- Slide 1 -->
-
-            <div class="hero-slide hero-slide-one active">
+            <div class="hero-slide hero-slide-one active" role="group" aria-label="1 of 2" aria-roledescription="slide">
 
                 <div class="hero-content">
-
-                    <h2>Save 25%</h2>
-
-                    <h1>Christmas Sale</h1>
-
+                    <p class="hero-eyebrow">Save 25%</p>
+                    <h1 class="hero-heading">Christmas Sale</h1>
                     <p>
                         Celebrate the magic of Christmas with beautiful
                         gifts, decorations and unforgettable moments.
                     </p>
-
-                    <a href="shop.html" class="hero-button">
-                        Learn More
-                    </a>
-
+                    <a href="shop.html" class="hero-button">Learn More</a>
                 </div>
 
             </div>
 
-            <!-- Slide 2 -->
-
-            <div class="hero-slide hero-slide-two">
+            <div class="hero-slide hero-slide-two" role="group" aria-label="2 of 2" aria-roledescription="slide" aria-hidden="true" inert>
 
                 <div class="hero-content">
-
-                    <h2>Special Collection</h2>
-
+                    <p class="hero-eyebrow">Special Collection</p>
                     <h2 class="hero-heading">Christmas Gifts</h2>
-
                     <p>
                         Find the perfect Christmas gift for your family
                         and the people you love.
                     </p>
-
-                    <a href="shop.html" class="hero-button">
-                        Shop Now
-                    </a>
-
+                    <a href="shop.html" class="hero-button">Shop Now</a>
                 </div>
 
             </div>
 
-            <!-- Slide 3 -->
-
-            <div class="hero-slide hero-slide-three">
-
-                <div class="hero-content">
-
-                    <h2>Celebrate Together</h2>
-
-                    <h2 class="hero-heading">Merry Christmas</h2>
-
-                    <p>
-                        Bring warmth, happiness and festive beauty
-                        into your home this Christmas.
-                    </p>
-
-                    <a href="shop.html" class="hero-button">
-                        Explore Now
-                    </a>
-
-                </div>
-
-            </div>
-
-            <!-- Slider Arrows -->
-
-<!-- Slider Arrows -->
-
-<button id="prev-slide"
-    class="slider-arrow slider-prev"
-    aria-label="Previous slide">
-
-    <i class="fa-solid fa-chevron-left"></i>
-
-</button>
-
-<button id="next-slide"
-    class="slider-arrow slider-next"
-    aria-label="Next slide">
-
-    <i class="fa-solid fa-chevron-right"></i>
-
-</button>
-            <!-- Slider Dots -->
-
-            <div class="slider-dots">
-
-                <button class="slider-dot active"
-                    data-slide="0"
-                    aria-label="Slide 1">
-                </button>
-
-                <button class="slider-dot"
-                    data-slide="1"
-                    aria-label="Slide 2">
-                </button>
-
-                <button class="slider-dot"
-                    data-slide="2"
-                    aria-label="Slide 3">
-                </button>
-
+            <div class="slider-dots" aria-label="Slider controls">
+                <button type="button" class="slider-dot active"
+                    data-slide="0" aria-label="Slide 1" aria-pressed="true"></button>
+                <button type="button" class="slider-dot"
+                    data-slide="1" aria-label="Slide 2" aria-pressed="false"></button>
+                <button type="button" class="slider-pause"
+                    aria-label="Pause slideshow" title="Pause slideshow">&#10074;&#10074;</button>
             </div>
 
         </section>
-
 
         <!-- PROMOTIONAL BANNERS -->
 

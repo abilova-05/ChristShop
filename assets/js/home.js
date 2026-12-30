@@ -1,228 +1,141 @@
 // ==================== HERO SLIDER ====================
 
 const heroSlider = document.querySelector(".hero-slider");
-const slides = document.querySelectorAll(".hero-slide");
-const dots = document.querySelectorAll(".slider-dot");
 
-let currentSlide = 0;
-let sliderInterval;
+if (heroSlider) {
+    const slides = [...heroSlider.querySelectorAll(".hero-slide")];
+    const dots = [...heroSlider.querySelectorAll(".slider-dot")];
+    const pauseButton = heroSlider.querySelector(".slider-pause");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-let startX = 0;
-let isDragging = false;
-let activePointerId = null;
+    let currentSlide = 0;
+    let sliderInterval;
+    let paused = false;
+    let hovering = false;
+    let touching = false;
+    let startX = 0;
+    let activePointerId = null;
 
+    function showSlide(index) {
+        if (!slides.length) return;
+        currentSlide = (index + slides.length) % slides.length;
 
-// Show Slide
+        // Move focus out of a slide before it becomes inert.
+        if (slides.some((slide, i) => i !== currentSlide && slide.contains(document.activeElement))) {
+            dots[currentSlide]?.focus();
+        }
 
-function showSlide(index) {
-
-    if (slides.length === 0) return;
-
-    currentSlide = (index + slides.length) % slides.length;
-
-    slides.forEach((slide, i) => {
-
-        const isActive = i === currentSlide;
-
-        slide.classList.toggle("active", isActive);
-        slide.inert = !isActive;
-
-        slide.setAttribute("aria-hidden", !isActive);
-
-    });
-
-    dots.forEach((dot, i) => {
-
-        const isActive = i === currentSlide;
-
-        dot.classList.toggle("active", isActive);
-
-        dot.setAttribute("aria-pressed", isActive);
-
-    });
-}
-
-
-// Next Slide
-
-function nextSlide() {
-    showSlide(currentSlide + 1);
-}
-
-
-// Previous Slide
-
-function previousSlide() {
-    showSlide(currentSlide - 1);
-}
-
-
-// Automatic Slider
-
-function startSlider() {
-
-    clearInterval(sliderInterval);
-
-    const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (!reducedMotion && slides.length > 1) {
-
-        sliderInterval = setInterval(nextSlide, 7000);
-
-    }
-}
-
-
-// Stop Slider
-
-function stopSlider() {
-    clearInterval(sliderInterval);
-}
-
-
-// ==================== SLIDER EVENTS ====================
-
-if (heroSlider && slides.length > 0) {
-
-    // Slider Dots
-
-    dots.forEach(dot => {
-
-        dot.addEventListener("click", () => {
-
-            showSlide(Number(dot.dataset.slide));
-
-            startSlider();
-
+        slides.forEach((slide, i) => {
+            const active = i === currentSlide;
+            slide.classList.toggle("active", active);
+            slide.inert = !active;
+            slide.setAttribute("aria-hidden", String(!active));
         });
 
+        dots.forEach((dot, i) => {
+            const active = i === currentSlide;
+            dot.classList.toggle("active", active);
+            dot.setAttribute("aria-pressed", String(active));
+        });
+    }
+
+    function stopSlider() {
+        clearInterval(sliderInterval);
+    }
+
+    function startSlider() {
+        stopSlider();
+        if (slides.length > 1 && !paused && !hovering && !touching &&
+            !reducedMotion.matches && !document.hidden &&
+            !heroSlider.contains(document.activeElement)) {
+            sliderInterval = setInterval(() => showSlide(currentSlide + 1), 7000);
+        }
+    }
+
+    function selectSlide(index) {
+        showSlide(index);
+        startSlider();
+    }
+
+    function updatePauseButton() {
+        if (!pauseButton) return;
+        pauseButton.hidden = reducedMotion.matches || slides.length < 2;
+        pauseButton.textContent = paused ? "▶" : "❚❚";
+        const label = paused ? "Play slideshow" : "Pause slideshow";
+        pauseButton.setAttribute("aria-label", label);
+        pauseButton.title = label;
+    }
+
+    dots.forEach(dot => {
+        dot.addEventListener("click", () => selectSlide(Number(dot.dataset.slide)));
     });
 
+    pauseButton?.addEventListener("click", () => {
+        paused = !paused;
+        updatePauseButton();
+        startSlider();
+    });
 
-    // Mouse and Touch Drag
+    heroSlider.addEventListener("pointerenter", event => {
+        if (event.pointerType === "mouse") {
+            hovering = true;
+            stopSlider();
+        }
+    });
+
+    heroSlider.addEventListener("pointerleave", event => {
+        if (event.pointerType === "mouse") {
+            hovering = false;
+            startSlider();
+        }
+    });
 
     heroSlider.addEventListener("pointerdown", event => {
-
-        if (event.target.closest("button, a")) return;
-
-        if (!event.isPrimary || event.button !== 0) return;
-
+        if (event.target.closest("button, a") || !event.isPrimary || event.button !== 0) return;
         startX = event.clientX;
-
-        isDragging = true;
-
         activePointerId = event.pointerId;
-
+        touching = true;
         heroSlider.setPointerCapture(event.pointerId);
-
         stopSlider();
-
     });
 
-
-    heroSlider.addEventListener("pointerup", event => {
-
-        if (!isDragging) return;
-
-        if (event.pointerId !== activePointerId) return;
-
+    function endDrag(event, shouldNavigate) {
+        if (!touching || event.pointerId !== activePointerId) return;
         const distance = event.clientX - startX;
-
-        if (distance < -60) {
-
-            nextSlide();
-
-        } else if (distance > 60) {
-
-            previousSlide();
-
+        touching = false;
+        activePointerId = null;
+        if (heroSlider.hasPointerCapture(event.pointerId)) heroSlider.releasePointerCapture(event.pointerId);
+        if (shouldNavigate && Math.abs(distance) > 60) {
+            selectSlide(currentSlide + (distance < 0 ? 1 : -1));
+        } else {
+            startSlider();
         }
+    }
 
-        isDragging = false;
-
-        activePointerId = null;
-
-        if (heroSlider.hasPointerCapture(event.pointerId)) {
-
-            heroSlider.releasePointerCapture(event.pointerId);
-
-        }
-
-        startSlider();
-
-    });
-
-
-    heroSlider.addEventListener("pointercancel", () => {
-
-        isDragging = false;
-
-        activePointerId = null;
-
-        startSlider();
-
-    });
-
-
-    heroSlider.addEventListener("lostpointercapture", () => {
-
-        if (!isDragging) return;
-
-        isDragging = false;
-
-        activePointerId = null;
-
-        startSlider();
-
-    });
-
-
-    // Prevent Default Image Dragging
-
-    heroSlider.addEventListener("dragstart", event => {
-
-        event.preventDefault();
-
-    });
-
-
-    // Keyboard Navigation
+    heroSlider.addEventListener("pointerup", event => endDrag(event, true));
+    heroSlider.addEventListener("pointercancel", event => endDrag(event, false));
+    heroSlider.addEventListener("lostpointercapture", event => endDrag(event, false));
+    heroSlider.addEventListener("dragstart", event => event.preventDefault());
 
     heroSlider.addEventListener("keydown", event => {
-
-        if (event.key === "ArrowRight") {
-
+        if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
             event.preventDefault();
-
-            nextSlide();
-
-            startSlider();
-
+            selectSlide(currentSlide + (event.key === "ArrowRight" ? 1 : -1));
         }
-
-        if (event.key === "ArrowLeft") {
-
-            event.preventDefault();
-
-            previousSlide();
-
-            startSlider();
-
-        }
-
     });
 
-
-    // Initialize Slider
+    heroSlider.addEventListener("focusin", stopSlider);
+    heroSlider.addEventListener("focusout", () => setTimeout(startSlider, 0));
+    document.addEventListener("visibilitychange", startSlider);
+    reducedMotion.addEventListener("change", () => {
+        updatePauseButton();
+        startSlider();
+    });
 
     showSlide(0);
-
+    updatePauseButton();
     startSlider();
-
 }
-
 
 // ==================== FEATURED PRODUCTS ====================
 
@@ -242,7 +155,7 @@ function renderFeaturedProducts() {
 
             <article class="product-card group text-center">
 
-                <div class="relative overflow-hidden bg-gray-100">
+                <div class="product-media relative overflow-hidden bg-gray-100">
 
                     <!-- Product Image -->
 
